@@ -1,0 +1,15 @@
+runtime: python312
+app_engine_apis: true
+
+handlers:
+- url: /static
+  static_dir: static
+
+- url: /.*
+  script: auto
+
+entrypoint: gunicorn -b :$PORT -w 2 -t 120 main:app
+
+env_variables:
+  GROQ_API_KEY: ""
+  DEFAULT_MODEL: "llama-3.3-70b-versatile"

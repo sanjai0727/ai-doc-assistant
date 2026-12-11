@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Document Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📄</div>
+      <div>
+        <h1 class="app-title">AI Document Assistant</h1>
+        <p class="tagline">Powered by Groq AI &amp; Google App Engine</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel compose-panel">
+      <h2>Compose</h2>
+
+      <div class="form-group">
+        <label for="apiKey">Groq API Key</label>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="gsk_... (saved in browser localStorage)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="model">Model</label>
+        <select id="model">
+          <option value="llama-3.3-70b-versatile" {% if default_model == 'llama-3.3-70b-versatile' %}selected{% endif %}>llama-3.3-70b-versatile</option>
+          <option value="llama-3.1-8b-instant" {% if default_model == 'llama-3.1-8b-instant' %}selected{% endif %}>llama-3.1-8b-instant</option>
+          <option value="mixtral-8x7b-32768" {% if default_model == 'mixtral-8x7b-32768' %}selected{% endif %}>mixtral-8x7b-32768</option>
+          <option value="gemma2-9b-it" {% if default_model == 'gemma2-9b-it' %}selected{% endif %}>gemma2-9b-it</option>
+        </select>
+      </div>
+
+      <div class="form-group flex-grow">
+        <label for="prompt">What would you like to create?</label>
+        <textarea
+          id="prompt"
+          rows="8"
+          placeholder="e.g., Write a project proposal for a college event management system."
+        ></textarea>
+      </div>
+
+      <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn btn-primary" type="button">
+          Generate Document
+        </button>
+        <button id="downloadBtn" class="btn btn-secondary" type="button" disabled>
+          Download as .docx
+        </button>
+      </div>
+      <p class="hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate.</p>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <h2>Document Preview</h2>
+      </div>
+      <div id="preview" class="preview-content empty">
+        <p class="placeholder">Your formatted document preview will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
